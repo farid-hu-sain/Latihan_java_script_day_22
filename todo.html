@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+        }
+        input {
+            padding: 5px;
+            margin: 5px;
+        }
+        ul {
+            list-style-type: none;
+            padding: 0;
+            margin: 0;
+        }
+        li {
+            padding: 5px;
+            background-color: #eee;
+            margin-bottom: 5px;
+        }
+    </style>
+</head>
+<body>
+    <h2>To-do List</h2>
+    <input type="text" id="toDoInput" placeholder="Add new task..."></input>
+    <button id="toDoButton" onclick="addToDo()">Add</button>
+    <ul id="toDoList"></ul>
+
+    <script>
+        window.onload = function(){
+            const todo = JSON.parse(localStorage.getItem("todo")) || [];
+            todo.forEach(item => {
+                tampilkan(item);
+            });
+        }
+// window.onload => fungsi dijalankan otomatis ketika halaman selesai dimuat
+// localStorage.getItem("todo") => ambil data yang sudah pernah disimpan (dalam bentuk string)
+// JSON.parse(..) => mengubah string menjadi array
+// || [] => kalau null (belum ada data), pakai array kosong
+// todo.forEach(item => tampilkan(item)) => setiap item di array ditampilkan halaman lewat fungsi tampilkan()
+// intinya => saat reload halaman data lama tetap muncul
+
+
+        function addToDo(){ 
+            const input = document.getElementById("toDoInput");
+            const value = input.value.trim();
+            if(value === "") return;
+
+            tampilkan(value);
+            simpan(value)
+            input.value = "";
+        }
+// ambil elemen input ("toDoInput")
+// ambil nilainya -> .value.trim (hapus spasi depan dan belakang)
+// kalau kosong -> langsung return 
+// kalau ada isinya - tampilkan (value) -> bikin <li> dan taruh di daftar
+//                  - simpan (value) -> simpan ke localStorage
+// setelah itu input dikosongkan lagi
+// intinya: nambah item baru ke lis + simpan ke localStorage
+
+
+        function tampilkan(value){
+            const list = document.getElementById('toDoList')
+            const item = document.createElement('li');
+            item.textContent = value;
+            item.onclick = function(){
+                list.removeChild(item);
+                hapus(value);
+            }
+            list.appendChild(item);
+        }
+// Ambil elemen <ul> / <ol> dengan id toDoList.
+// Buat <li> baru (document.createElement('li')).
+// Isi teksnya = value.
+// Tambahkan event klik (item.onclick) → kalau diklik:
+// Hapus elemen dari tampilan (list.removeChild(item)).
+// Panggil hapus(value) supaya data di localStorage ikut hilang.
+// Terakhir, masukkan <li> ke dalam daftar (appendChild).
+// Intinya: menampilkan satu item ke layar, dan siap dihapus kalau diklik.
+
+
+        function simpan(value){
+            const todo = JSON.parse(localStorage.getItem("todo")) || [];
+            todo.push(value);
+            localStorage.setItem("todo", JSON.stringify(todo));
+        }
+// Ambil array todo dari localStorage.
+// Tambahkan (push) nilai baru ke array itu.
+// Simpan lagi ke localStorage dengan JSON.stringify (ubah array jadi string).
+// Intinya: update localStorage dengan item baru.
+
+        function hapus(value) {
+            let todo = JSON.parse(localStorage.getItem("todo")) || [];
+            todo = todo.filter(item => item !== value);
+            localStorage.setItem("todo", JSON.stringify(todo));
+        }
+// Ambil array todo dari localStorage.
+// Filter array → hanya ambil item yang tidak sama dengan value.
+
+// Simpan lagi array hasil filter ke localStorage.
+
+// Intinya: hapus item dari localStorage.
+
+    </script>
+</body>
+</html>
+

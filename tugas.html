@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ocean Wave To-Do List</title>
+    <style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  text-align: center;
+  padding: 20px;
+  background: linear-gradient(180deg, #0a4d68 0%, #1b6b93 30%, #2e8bc0 60%, #88d4f5 100%);
+  color: #fff;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.wave {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 200%;
+  height: 150px;
+  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" fill="rgba(34, 211, 238, 0.3)"/></svg>');
+  background-size: 50% 100%;
+  animation: wave 15s linear infinite;
+}
+
+.wave:nth-child(2) {
+  bottom: -10px;
+  opacity: 0.5;
+  animation: wave 20s linear infinite reverse;
+  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" fill="rgba(6, 182, 212, 0.4)"/></svg>');
+  background-size: 50% 100%;
+}
+
+.wave:nth-child(3) {
+  bottom: -20px;
+  opacity: 0.3;
+  animation: wave 25s linear infinite;
+  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" fill="rgba(14, 165, 233, 0.5)"/></svg>');
+  background-size: 50% 100%;
+}
+
+@keyframes wave {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.bubble {
+  position: absolute;
+  bottom: -100px;
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  animation: rise 15s infinite ease-in;
+}
+
+.bubble:nth-child(4) { left: 10%; width: 40px; height: 40px; animation-delay: 0s; }
+.bubble:nth-child(5) { left: 25%; width: 20px; height: 20px; animation-delay: 3s; }
+.bubble:nth-child(6) { left: 45%; width: 30px; height: 30px; animation-delay: 1s; }
+.bubble:nth-child(7) { left: 60%; width: 25px; height: 25px; animation-delay: 5s; }
+.bubble:nth-child(8) { left: 75%; width: 35px; height: 35px; animation-delay: 2s; }
+.bubble:nth-child(9) { left: 85%; width: 15px; height: 15px; animation-delay: 4s; }
+
+@keyframes rise {
+  0% {
+    bottom: -100px;
+    opacity: 0;
+  }
+  50% {
+    opacity: 0.6;
+  }
+  100% {
+    bottom: 110vh;
+    opacity: 0;
+  }
+}
+
+.sun-rays {
+  position: absolute;
+  top: 50px;
+  right: 100px;
+  width: 150px;
+  height: 150px;
+  background: radial-gradient(circle, rgba(255, 223, 128, 0.4) 0%, transparent 70%);
+  border-radius: 50%;
+  animation: pulse 4s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 0.5; }
+  50% { transform: scale(1.2); opacity: 0.8; }
+}
+
+.container {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+h1 {
+  margin-bottom: 30px;
+  font-size: 3rem;
+  letter-spacing: 3px;
+  background: linear-gradient(135deg, #e0f7ff 0%, #06b6d4 50%, #0284c7 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 2px 10px rgba(6, 182, 212, 0.5));
+  animation: float 3s ease-in-out infinite;
+  white-space: nowrap;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.input-container {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 30px;
+  width: 100%;
+  max-width: 500px;
+}
+
+input {
+  padding: 14px 20px;
+  border: 2px solid rgba(6, 182, 212, 0.4);
+  border-radius: 15px;
+  outline: none;
+  flex: 1;
+  font-size: 1rem;
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+}
+
+input::placeholder {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+input:focus {
+  border: 2px solid #22d3ee;
+  box-shadow: 0 0 20px rgba(34, 211, 238, 0.5), inset 0 0 10px rgba(255, 255, 255, 0.1);
+  transform: scale(1.02);
+  background: rgba(255, 255, 255, 0.25);
+}
+
+#tambah {
+  padding: 14px 24px;
+  border: none;
+  border-radius: 15px;
+  background: linear-gradient(135deg, #06b6d4 0%, #0284c7 100%);
+  color: #fff;
+  font-weight: bold;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 5px 20px rgba(6, 182, 212, 0.4);
+}
+
+#tambah:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 8px 30px rgba(34, 211, 238, 0.6);
+  background: linear-gradient(135deg, #22d3ee 0%, #06b6d4 100%);
+}
+
+#tambah:active {
+  transform: scale(0.98);
+}
+
+ul {
+  list-style-type: none;
+  padding: 0;
+  width: 100%;
+  max-width: 500px;
+}
+
+li {
+  margin: 15px 0;
+  padding: 16px 20px;
+  background: rgba(255, 255, 255, 0.15);
+  border: 2px solid rgba(34, 211, 238, 0.3);
+  border-radius: 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #fff;
+  font-size: 1.1rem;
+  backdrop-filter: blur(10px);
+  animation: fadeIn 0.5s ease;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  gap: 10px;
+}
+
+li:hover {
+  transform: translateY(-5px) scale(1.02);
+  background: rgba(255, 255, 255, 0.25);
+  border-color: #22d3ee;
+  box-shadow: 0 8px 25px rgba(34, 211, 238, 0.4);
+}
+
+.task-text {
+  flex: 1;
+  word-break: break-word;
+  min-width: 0;
+}
+
+.selesai {
+  text-decoration: line-through;
+  color: rgba(255, 255, 255, 0.5);
+  opacity: 0.6;
+  transition: all 0.4s ease;
+}
+
+.button-group {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+button {
+  border: none;
+  color: white;
+  cursor: pointer;
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.edit-btn {
+  background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+  box-shadow: 0 3px 10px rgba(251, 191, 36, 0.3);
+}
+
+.edit-btn:hover {
+  background: linear-gradient(135deg, #fcd34d 0%, #fbbf24 100%);
+  transform: scale(1.1);
+  box-shadow: 0 5px 15px rgba(251, 191, 36, 0.5);
+}
+
+.edit-btn:active {
+  transform: scale(0.95);
+}
+
+.hapus-btn {
+  background: linear-gradient(135deg, #f87171 0%, #ef4444 100%);
+  box-shadow: 0 3px 10px rgba(239, 68, 68, 0.3);
+}
+
+.hapus-btn:hover {
+  background: linear-gradient(135deg, #fca5a5 0%, #f87171 100%);
+  transform: scale(1.1);
+  box-shadow: 0 5px 15px rgba(239, 68, 68, 0.5);
+}
+
+.hapus-btn:active {
+  transform: scale(0.95);
+}
+
+.edit-input {
+  flex: 1;
+  padding: 8px 12px;
+  border: 2px solid #22d3ee;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.95);
+  color: #0a4d68;
+  font-size: 1.1rem;
+  outline: none;
+  min-width: 0;
+}
+
+.edit-input:focus {
+  box-shadow: 0 0 15px rgba(34, 211, 238, 0.6);
+}
+
+@keyframes fadeIn {
+  from { 
+    opacity: 0; 
+    transform: translateY(-20px) scale(0.9);
+  }
+  to { 
+    opacity: 1; 
+    transform: translateY(0) scale(1);
+  }
+}
+    </style>
+</head>
+<body>
+  <div class="sun-rays"></div>
+  <div class="wave"></div>
+  <div class="wave"></div>
+  <div class="wave"></div>
+  <div class="bubble"></div>
+  <div class="bubble"></div>
+  <div class="bubble"></div>
+  <div class="bubble"></div>
+  <div class="bubble"></div>
+  <div class="bubble"></div>
+
+  <div class="container">
+    <h1>🌊 OCEAN TASKS 🌊</h1>
+
+    <div class="input-container">
+      <input type="text" id="listPekerjaan" placeholder="Dive into your tasks...">
+      <button id="tambah" onclick="tangkap()">🏄 Add Wave</button>
+    </div>
+
+    <ul id="daftar"></ul>
+  </div>
+
+<script>
+function tangkap() {
+    const ambilValue = document.getElementById('listPekerjaan').value;
+
+    if (ambilValue === '') {
+        alert("🌊 Please write your task first!");
+        return; 
+    }
+
+    const taruhValue = document.createElement('li');
+    
+    const taskText = document.createElement('span');
+    taskText.className = 'task-text';
+    taskText.textContent = ambilValue;
+    taruhValue.appendChild(taskText);
+
+    tombolEdit(taruhValue, taskText);
+    tombolHapus(taruhValue);
+    tombolSelesai(taruhValue, taskText);
+
+    const daftar = document.getElementById('daftar');
+    daftar.appendChild(taruhValue);
+
+    document.getElementById('listPekerjaan').value = '';
+}
+
+function tombolEdit(taruhValue, taskText) {
+    const buttonGroup = taruhValue.querySelector('.button-group') || document.createElement('div');
+    buttonGroup.className = 'button-group';
+    
+    const editBtn = document.createElement('button');
+    editBtn.className = 'edit-btn';
+    editBtn.textContent = '✏️ Edit';
+    
+    function saveEdit() {
+        const editInput = taruhValue.querySelector('.edit-input');
+        if (editInput) {
+            const newText = editInput.value.trim();
+            if (newText === '') {
+                alert("🌊 Task cannot be empty!");
+                return;
+            }
+            taskText.textContent = newText;
+            editInput.replaceWith(taskText);
+            editBtn.textContent = '✏️ Edit';
+        }
+    }
+    
+    editBtn.onclick = function() {
+        if (editBtn.textContent === '✏️ Edit') {
+            const currentText = taskText.textContent;
+            
+            const editInput = document.createElement('input');
+            editInput.type = 'text';
+            editInput.className = 'edit-input';
+            editInput.value = currentText;
+            
+            taskText.replaceWith(editInput);
+            editInput.focus();
+            editInput.select();
+            
+            editBtn.textContent = '💾 Save';
+            
+            editInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    saveEdit();
+                }
+            });
+        } else {
+            saveEdit();
+        }
+    };
+    
+    buttonGroup.insertBefore(editBtn, buttonGroup.firstChild);
+    
+    if (!taruhValue.querySelector('.button-group')) {
+        taruhValue.appendChild(buttonGroup);
+    }
+}
+
+function tombolHapus(taruhValue) {
+    const buttonGroup = taruhValue.querySelector('.button-group') || document.createElement('div');
+    buttonGroup.className = 'button-group';
+    
+    const hapusBtn = document.createElement('button');
+    hapusBtn.className = 'hapus-btn';
+    hapusBtn.textContent = '🗑️ Delete';
+    hapusBtn.onclick = function() {
+        taruhValue.style.animation = 'fadeIn 0.3s ease reverse';
+        setTimeout(() => taruhValue.remove(), 300);
+    };
+    
+    buttonGroup.appendChild(hapusBtn);
+    
+    if (!taruhValue.querySelector('.button-group')) {
+        taruhValue.appendChild(buttonGroup);
+    }
+}
+
+function tombolSelesai(taruhValue, taskText) {
+    taskText.addEventListener('click', function() {
+        taskText.classList.toggle('selesai');
+    });
+}
+
+document.getElementById('listPekerjaan').addEventListener('keypress', function(e) {
+    if (e.key === 'Enter') {
+        tangkap();
+    }
+});
+</script>
+
+</body>
+</html>
